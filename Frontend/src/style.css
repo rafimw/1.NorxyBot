@@ -1,0 +1,134 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.chat-messages-container {
+  flex-grow: 1;
+  min-height: 0;
+  margin-top: 20px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.chat-message-user,
+.chat-message-robot {
+  display: flex;
+  align-items: flex-start;
+}
+
+.chat-message-user {
+  justify-content: flex-end;
+}
+
+.chat-message-text {
+  max-width: 300px;
+  margin: 0 10px 20px;
+  padding: 15px 20px;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  background: #eee;
+  white-space: pre-wrap;
+}
+
+.chat-message-profile {
+  width: 45px;
+  flex: 0 0 45px;
+  object-fit: contain;
+}
+
+.chat-input-container {
+  display: flex;
+  width: 100%;
+  margin: 0 0 20px;
+}
+
+.chat-input {
+  min-width: 0;
+  flex-grow: 1;
+  padding: 12px 15px;
+  border: 1px solid #aaa;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.send-button {
+  margin-left: 10px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #194587;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.send-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.typing-profile {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.typing-bubble {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 15px 18px;
+  border-radius: 10px;
+  background: #eee;
+}
+
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #777;
+  animation: norxyTyping 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes norxyTyping {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-7px); opacity: 1; }
+}
+
+.typing-label {
+  margin-left: 3px;
+  color: #777;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .app-container { overflow: hidden; }
+  .chat-input-container { flex-shrink: 0; margin-bottom: 10px; }
+  .chat-messages-container { margin-bottom: 10px; }
+}
