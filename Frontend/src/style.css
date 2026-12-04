@@ -2,9 +2,22 @@
   box-sizing: border-box;
 }
 
+:root {
+  color-scheme: light;
+  --blue-900: #12366f;
+  --blue-800: #174a9c;
+  --blue-700: #1d5fc4;
+  --blue-100: #eaf2ff;
+  --blue-050: #f5f8ff;
+  --blue-border: #d4e2f7;
+  --text: #172b4d;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
+  color: var(--text);
+  background: #edf4ff;
 }
 
 .app-container {
@@ -16,6 +29,8 @@ body {
   height: 100dvh;
   margin: 0 auto;
   padding: 0 15px;
+  background: #fff;
+  box-shadow: 0 0 36px rgb(28 73 140 / 8%);
 }
 
 .chat-messages-container {
@@ -41,9 +56,18 @@ body {
   margin: 0 10px 20px;
   padding: 15px 20px;
   overflow-wrap: anywhere;
-  border-radius: 10px;
-  background: #eee;
+  border: 1px solid var(--blue-border);
+  border-radius: 5px 16px 16px;
+  background: var(--blue-050);
+  color: var(--text);
   white-space: pre-wrap;
+}
+
+.chat-message-user .chat-message-text {
+  border-color: var(--blue-800);
+  border-radius: 16px 5px 16px 16px;
+  background: var(--blue-800);
+  color: #fff;
 }
 
 .chat-message-profile {
@@ -62,9 +86,22 @@ body {
   min-width: 0;
   flex-grow: 1;
   padding: 12px 15px;
-  border: 1px solid #aaa;
+  border: 1px solid #b9cdea;
   border-radius: 10px;
+  background: #fff;
+  color: var(--text);
   font-size: 15px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.chat-input::placeholder {
+  color: #7183a0;
+}
+
+.chat-input:focus {
+  border-color: var(--blue-700);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(29 95 196 / 14%);
 }
 
 .send-button {
@@ -72,10 +109,19 @@ body {
   padding: 12px 20px;
   border: 0;
   border-radius: 10px;
-  background: #194587;
+  background: var(--blue-800);
   color: #fff;
   font-size: 15px;
   cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.send-button:hover:not(:disabled) {
+  background: var(--blue-900);
+}
+
+.send-button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .send-button:disabled {
@@ -102,14 +148,15 @@ body {
   gap: 5px;
   padding: 15px 18px;
   border-radius: 10px;
-  background: #eee;
+  border: 1px solid var(--blue-border);
+  background: var(--blue-050);
 }
 
 .typing-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #777;
+  background: var(--blue-700);
   animation: norxyTyping 1.2s infinite ease-in-out;
 }
 
@@ -123,12 +170,13 @@ body {
 
 .typing-label {
   margin-left: 3px;
-  color: #777;
+  color: #587096;
   font-size: 12px;
 }
 
 @media (max-width: 600px) {
-  .app-container { overflow: hidden; }
+  body { background: #fff; }
+  .app-container { overflow: hidden; box-shadow: none; }
   .chat-input-container { flex-shrink: 0; margin-bottom: 10px; }
   .chat-messages-container { margin-bottom: 10px; }
 }

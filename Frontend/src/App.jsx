@@ -106,7 +106,11 @@ function ChatMessages({ chatMessages, isTyping }) {
   return (
     <div className="chat-messages-container" ref={containerRef} aria-live="polite">
       {chatMessages.map((chatMessage) => (
-        <ChatMessage key={chatMessage.id} message={chatMessage.message} sender={chatMessage.sender} />
+          <ChatMessage
+            key={chatMessage.id}
+            message={chatMessage.message}
+            sender={chatMessage.sender}
+          />
       ))}
       {isTyping && <TypingIndicator />}
     </div>
